@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Ela 💙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: #2563eb;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 1;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .container {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px 20px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 2;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-content {
+            display: none;
+            animation: cubic-bezier(0.4, 0, 0.2, 1) fadeIn 0.4s forwards;
+            height: 100%;
+        }
+
+        .card-content.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(5px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #38bdf8, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+            text-align: left;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* JOGO DA MEMÓRIA */
+        .grid-memory {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .memory-card {
+            height: 65px;
+            background: #1e293b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.2s;
+        }
+
+        .memory-card.flipped {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: #38bdf8;
+        }
+
+        /* TERMÔMETRO */
+        .slider-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .love-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 5px;
+            outline: none;
+            margin: 12px 0;
+        }
+
+        .love-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+        }
+
+        .interactive-area {
+            position: relative;
+            height: 60px;
+            margin-top: 15px;
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            height: 50px;
+        }
+
+        .btn-yes {
+            background: #059669;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .btn-no {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            flex: 1;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .btn-no.escaped {
+            position: fixed;
+            width: 100px !important;
+            height: 44px !important;
+            z-index: 9999;
+        }
+
+        .racionais-tag {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-left: 3px solid #38bdf8;
+            padding-left: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        .ring-box {
+            background: rgba(56, 189, 248, 0.04);
+            border: 1px dashed rgba(56, 189, 248, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <div id="part1" class="card-content active">
+            <div>
+                <span style="font-size: 2rem; margin-bottom: 10px; display: inline-block;">💙</span>
+                <h1>Seu dia chegou...</h1>
+                <p>15 anos. Juro, fico pensando em como o tempo voa e em como vc tá se tornando uma pessoa ainda mais incrível a cada dia. Hoje o universo é todo seu.</p>
+                <p>Sei que a gente tá no começo de tudo, mas a sua aura traz uma paz que eu não sentia faz muito tempo. Só quero te ver sorrindo e realizada, hoje e sempre.</p>
+            </div>
+            <button class="btn" onclick="nextPart(2)">Abrir a carta ✨</button>
+        </div>
+
+        <div id="part2" class="card-content">
+            <div>
+                <h1>O que sinto por vc</h1>
+                <p>A gente tá conversando há quase 3 meses e ficando há um mês e meio. Parece pouco tempo, mas a intensidade de tudo que sinto por vc é gigante.</p>
+                <p>Como a gente só se vê de sábado e domingo no culto, cada minuto ali do seu lado é o que sustenta a minha semana inteira. Ficar longe é ruim, mas dá valor pra quando tamo junto.</p>
+                <p>Sei que às vezes deixo transparecer minhas inseguranças, aquele medo bobo de te perder ou de vc me trocar. Às vezes sinto aquele ciúme bobo, mas juro que é só medo de perder o que temos. Quero que vc seja totalmente livre, mas que no final escolha ser minha.</p>
+            </div>
+            <button class="btn" onclick="nextPart(3)">Continuar lendo</button>
+        </div>
+
+        <div id="part3" class="card-content">
+            <div>
+                <h1>Aquele dia no cinema...</h1>
+                <p>Fico lembrando de quando a gente se encontrou por acaso. Eu tava trabalhando e vc chegou para assistir ao filme. Bem na hora de se cumprimentar, logo no início, vc veio me dar um beijo e eu acabei desviando o rosto sem querer de tanta vergonha kkkk, aí pegou na bochecha.</p>
+                <p>Queria tanto ter tido outra reação na hora, juro... Mas tudo bem, isso só significa que o nosso primeiro beijo de verdade tá guardado e tem que acontecer logo, sem falta, no próximo fim de semana.</p>
+                <div class="racionais-tag">
+                    "A caneta desliza no papel e a mente viaja... Sou forte o suficiente pra assumir meus medos, mas o maior deles é perder o seu olhar."
+                </div>
+            </div>
+            <button class="btn" onclick="nextPart(4)">Jogar um mini-jogo 🎮</button>
+        </div>
+
+        <div id="part4" class="card-content">
+            <div>
+                <h1>Jogo da nossa conexão</h1>
+                <p style="text-align: center; font-size: 0.85rem; color: #94a3b8;">Encontre os pares para liberar a próxima fase!</p>
+                
+                <div class="grid-memory" id="memoryGrid">
+                    </div>
+            </div>
+            <button class="btn" id="memoryBtn" style="opacity: 0.5; pointer-events: none;" onclick="nextPart(5)">Combine as cartas primeiro 🔒</button>
+        </div>
+
+        <div id="part5" class="card-content">
+            <div>
+                <h1>Termômetro do Sentimento</h1>
+                <p>Quanto vc gosta de mim atualmente? Seja sincera!</p>
+                
+                <div class="slider-box">
+                    <div id="loveText" style="font-weight: 600; color: #38bdf8;">Arrasta pro lado... 👉</div>
+                    <input type="range" min="1" max="3" value="1" class="love-slider" id="loveRange" oninput="updateMeter(this.value)">
+                </div>
+            </div>
+            <button class="btn" id="sliderBtn" style="opacity: 0.5; pointer-events: none;" onclick="nextPart(6)">Responda acima 🔒</button>
+        </div>
+
+        <div id="part6" class="card-content">
+            <div>
+                <h1>O nosso tempo</h1>
+                <p>Vc faz 15 hoje e eu faço meus 16 daqui a 4 dias. Olha como as datas batem certinho. É o nosso momento de construir algo real e sério juntos.</p>
+                <p>Não quero mais as coisas só no "ficando" e nem dar espaço para inseguranças. Quero te chamar de minha namorada.</p>
+                
+                <div class="ring-box">
+                    <span>💍 Anel de namoro encomendado & chegando...</span>
+                </div>
+
+                <p style="text-align: center; font-weight: 600; color: #38bdf8; margin-top: 10px;">Ett, aceita ser minha namorada oficial?</p>
+            </div>
+            
+            <div class="interactive-area">
+                <div class="flex-buttons">
+                    <button class="btn-yes" onclick="nextPart(7)">Sim! 💍</button>
+                    <button class="btn-no" id="noBtn">Não</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="part7" class="card-content">
+            <div>
+                <span style="font-size: 2rem; margin-bottom: 10px; display: inline-block;">🌌</span>
+                <h1>Para sempre.</h1>
+                <p>Vc não tem noção da felicidade absurda que tá me dando agora. Eu te amo demais, juro!</p>
+                <p>Mal posso esperar pelo próximo sábado pra olhar nos seus olhos, te dar aquele beijo de verdade pendente desde o cinema e colocar a aliança no seu dedo.</p>
+                <p>Obrigado por ser exatamente quem vc é. Feliz aniversário, meu amor. 💙</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextPart(partNum) {
+            document.querySelectorAll('.card-content').forEach(card => card.classList.remove('active'));
+            document.getElementById('part' + partNum).classList.add('active');
+            if(partNum === 4) initMemoryGame();
+        }
+
+        // LÓGICA JOGO DA MEMÓRIA
+        const icons = ['⛪', '🎬', '💍', '💙', '⛪', '🎬', '💍', '💙'];
+        let chosenCards = [];
+        let chosenCardsId = [];
+        let cardsWon = [];
+
+        function initMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            if(grid.children.length > 0) return;
+            
+            // Misturar ícones
+            icons.sort(() => 0.5 - Math.random());
+
+            for (let i = 0; i < icons.length; i++) {
+                const card = document.createElement('div');
+                card.setAttribute('class', 'memory-card');
+                card.setAttribute('data-id', i);
+                card.innerText = '❓';
+                card.addEventListener('click', flipCard);
+                grid.appendChild(card);
+            }
+        }
+
+        function flipCard() {
+            let cardId = this.getAttribute('data-id');
+            if(chosenCardsId.includes(cardId) || cardsWon.includes(cardId)) return;
+
+            this.innerText = icons[cardId];
+            this.classList.add('flipped');
+            chosenCards.push(icons[cardId]);
+            chosenCardsId.push(cardId);
+
+            if (chosenCards.length === 2) {
+                setTimeout(checkForMatch, 400);
+            }
+        }
+
+        function checkForMatch() {
+            const cards = document.querySelectorAll('.memory-card');
+            const optionOneId = chosenCardsId[0];
+            const optionTwoId = chosenCardsId[1];
+
+            if(chosenCards[0] === chosenCards[1]) {
+                cardsWon.push(optionOneId);
+                cardsWon.push(optionTwoId);
+            } else {
+                cards[optionOneId].innerText = '❓';
+                cards[optionTwoId].innerText = '❓';
+                cards[optionOneId].classList.remove('flipped');
+                cards[optionTwoId].classList.remove('flipped');
+            }
+            chosenCards = [];
+            chosenCardsId = [];
+
+            if (cardsWon.length === icons.length) {
+                const btn = document.getElementById('memoryBtn');
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+                btn.innerText = 'Avançar! 🔓💖';
+            }
+        }
+
+        // LÓGICA TERMÔMETRO
+        function updateMeter(val) {
+            const txt = document.getElementById('loveText');
+            const btn = document.getElementById('sliderBtn');
+            
+            if(val == 1) { txt.innerText = "Bastante! 😊"; btn.style.opacity = '0.5'; btn.style.pointerEvents = 'none'; btn.innerText = "Puxe mais... 🔒"; }
+            if(val == 2) { txt.innerText = "Muito mesmo! 🥰"; btn.style.opacity = '0.5'; btn.style.pointerEvents = 'none'; btn.innerText = "Só mais um pouquinho... 🔒"; }
+            if(val == 3) { 
+                txt.innerText = "Tamanho do Universo! 🌌"; 
+                btn.style.opacity = '1'; 
+                btn.style.pointerEvents = 'auto'; 
+                btn.innerText = "Ir para o pedido final ❤️"; 
+            }
+        }
+
+        // LÓGICA BOTÃO FUGIR (MOBILE SEGURO)
+        const noBtn = document.getElementById('noBtn');
+        function moveNoButton(e) {
+            e.preventDefault();
+            if (!noBtn.classList.contains('escaped')) noBtn.classList.add('escaped');
+            
+            const padding = 30;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+    </script>
+</body>
+</html>
