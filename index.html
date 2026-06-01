@@ -241,7 +241,7 @@
             <div>
                 <span style="font-size: 2rem; margin-bottom: 10px; display: inline-block;">💙</span>
                 <h1>Seu dia chegou...</h1>
-                <p>15 anos. Juro, fico pensando em como o tempo voa e em como vc tá se tornando uma pessoa ainda mais incrível a cada dia. Hoje o universo é todo seu.</p>
+                <p>15 anos. Juro, fico thinking em como o tempo voa e em como vc tá se tornando uma pessoa ainda mais incrível a cada dia. Hoje o universo é todo seu.</p>
                 <p>Sei que a gente tá no começo de tudo, mas a sua aura traz uma paz que eu não sentia faz muito tempo. Só quero te ver sorrindo e realizada, hoje e sempre.</p>
             </div>
             <button class="btn" onclick="nextPart(2)">Abrir a carta ✨</button>
@@ -287,7 +287,7 @@
                 
                 <div class="slider-box">
                     <div id="loveText" style="font-weight: 600; color: #38bdf8;">Arrasta pro lado... 👉</div>
-                    <input type="range" min="1" max="3" value="1" class="love-slider" id="loveRange" oninput="updateMeter(this.value)">
+                    <input type="range" min="1" max="3" value="1" class="love-slider" id="loveRange" oninput="updateMeter(this.value)" onchange="updateMeter(this.value)">
                 </div>
             </div>
             <button class="btn" id="sliderBtn" style="opacity: 0.5; pointer-events: none;" onclick="nextPart(6)">Responda acima 🔒</button>
@@ -342,7 +342,6 @@
             const grid = document.getElementById('memoryGrid');
             if(grid.children.length > 0) return;
             
-            // Misturar ícones
             icons.sort(() => 0.5 - Math.random());
 
             for (let i = 0; i < icons.length; i++) {
@@ -394,7 +393,7 @@
             }
         }
 
-        // LÓGICA TERMÔMETRO
+        // LÓGICA TERMÔMETRO (AJUSTADA PARA RESPONDER MELHOR EM TOUCH E MOUSE)
         function updateMeter(val) {
             const txt = document.getElementById('loveText');
             const btn = document.getElementById('sliderBtn');
